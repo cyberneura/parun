@@ -13,6 +13,23 @@ the lines arrive. When the output is piped, the lines of every command are print
 each with the command's name in front. Either way a summary follows, and the exit code is 1 if
 any command failed.
 
+![Running build, test and lint at once: three panes fill with output, the test pane turns red, and a summary follows](docs/images/demo.gif)
+
+## What it can do
+
+**[See every feature with screenshots →](docs/features.md)**
+
+- **A pane per command.** Each pane shows the newest lines of its command as they arrive, and can be scrolled back.
+- **Failures stand out.** A pane turns green or red when its command ends, with the exit status and the time.
+  A summary and the last lines of each failed command are printed afterwards, and the exit code is 1.
+- **One named log when piped.** In CI or cron, every line starts with the command's name. `--plain` does this on a
+  terminal too.
+- **Commands from a file.** `-f checks.txt` reads one per line and skips `#` comments; `-j` limits how many run
+  at a time.
+- **Close finished panes.** `--close-after` closes the pane of a command that succeeded, so a long-running
+  command gets the room.
+- **Nothing left behind.** Ctrl-C stops every command and whatever it started in the background.
+
 ## Install
 
 macOS on Apple Silicon, through Homebrew:
